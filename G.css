@@ -1,0 +1,110 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #141414;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh; 
+  padding: 20px;
+  margin: 0;
+}
+
+.bloco0{
+  position:fixed;
+  top: 10px ;
+  left: 10px ;
+  z-index: 2 ;
+  cursor: pointer;
+}
+.bloco0 p{
+  font-size: 12px;
+}
+.bloco0 a{
+  color:#ff7300;
+}
+.bloco0 strong {
+  color:#ff7300;
+}
+.bloco1 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  max-width: 100%;
+}
+
+.bloco1 img {
+  max-width: 70px;
+  height: auto;
+}
+
+.bloco2 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 30px 10px;
+  width: 100%;
+  max-width: 500px;
+}
+
+.bloco2 button {
+  background-color: #000000;
+  cursor: pointer; 
+  border: 2px solid #ff7300; 
+  border-radius: 5px;
+  color: #ff7300;
+  padding: 8px 14px;
+}
+
+.bloco2 input {
+  background-color: #000000;
+  color: #ff7300;
+  border: 2px solid #ff7300;
+  border-radius: 5px;
+  padding: 8px;
+  width: 90px;
+}
+
+.bloco3 {
+  background-color: #000000;
+  color: #ffffff;
+  border: 2px solid #ff7300;
+  border-radius: 5px;
+  width: 100%;
+  max-width: 500px; 
+  padding: 10px;
+}
+
+footer {
+  margin-top: auto;
+  padding-top: 20px;
+}
+.bloco4 {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 20px;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.bloco4 h6 {
+  margin: 0;
+  color: #ff7300;
+}
+
+
+/* Odeio desing
+odeio buchada
+*/
