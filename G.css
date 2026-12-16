@@ -13,22 +13,41 @@ body {
   margin: 0;
 }
 
-.bloco0{
-  position:fixed;
-  top: 10px ;
-  left: 10px ;
-  z-index: 2 ;
+.bloco0 {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 3;
+}
+
+.b1 {
   cursor: pointer;
 }
-.bloco0 p{
+
+.bloco01 {
+  width: 220px; 
+  height: auto; 
+  padding: 10px; 
+  margin-top: 5px;
+  background-color: #141414;
+  color: #ffffff; 
+  border-radius: 6px; 
+}
+
+.bloco01 p {
   font-size: 12px;
+  margin: 0 0 8px 0; 
 }
-.bloco0 a{
-  color:#ff7300;
+
+.bloco01 p:last-child {
+  margin-bottom: 0; 
 }
-.bloco0 strong {
-  color:#ff7300;
+
+.bloco01 a,
+.bloco01 strong {
+  color: #ff7300;
 }
+
 .bloco1 {
   display: flex;
   align-items: center;
