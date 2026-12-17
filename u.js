@@ -1,49 +1,53 @@
-   const inputNumero = document.getElementById("numeroInicial");
-    const btnGerar = document.getElementById("btnGerar");
-    const btnCopiar = document.getElementById("btnCopiar");
-    const campoResultado = document.getElementById("resultado");
+const inputNumero = document.getElementById("numeroInicial");
+const btnGerar = document.getElementById("btnGerar");
+const btnCopiar = document.getElementById("btnCopiar");
+const campoResultado = document.getElementById("resultado");
 
-    const status = document.getElementById("status");
+const status = document.getElementById("status");
 
-    function gerarLista() {
-      let numeroAtual = Number(inputNumero.value) || 1;
-      const limite = 2000;
-      const separador = " ";
+function gerarLista() {
+  let numeroAtual = Number(inputNumero.value) || 1;
+  const limiteItens = 100;
+  // const limite = 2000;
+  const separador = " ";
 
-      let totalCaracteres = 0;
-      const lista = [];
+  // let totalCaracteres = 0;
+  const lista = [];
 
-      while (true) {
-        numeroAtual++;
-        const textoNumero = String(numeroAtual);
-        const tamanhoExtra = lista.length > 0 ? separador.length : 0;
+  while (lista.length < limiteItens) {
+    numeroAtual++;
+    const textoNumero = String(numeroAtual);
 
-        if (totalCaracteres + tamanhoExtra + textoNumero.length > limite) {
-          break;
-        }
+    /*
+    const tamanhoExtra = lista.length > 0 ? separador.length : 0;
 
-        lista.push(textoNumero);
-        totalCaracteres += tamanhoExtra + textoNumero.length;
-      }
-
-      const textoFinal = lista.join(separador);
-      campoResultado.value = textoFinal;
-      status.textContent = "";
+    if (totalCaracteres + tamanhoExtra + textoNumero.length > limite) {
+      break;
     }
+    */
 
-    btnGerar.addEventListener("click", gerarLista);
+    lista.push(textoNumero);
+    // totalCaracteres += tamanhoExtra + textoNumero.length;
+  }
 
-    btnCopiar.addEventListener("click", async () => {
-      if (!campoResultado.value) return;
+  const textoFinal = lista.join(separador);
+  campoResultado.value = textoFinal;
+  status.textContent = "";
+}
 
-      try {
-        await navigator.clipboard.writeText(campoResultado.value);
-        status.textContent = "Copiado!";
-      } catch (erro) {
-        campoResultado.select();
-        document.execCommand("copy");
-        status.textContent = "Copiado!";
-      }
-    });
+btnGerar.addEventListener("click", gerarLista);
 
-    gerarLista()
+btnCopiar.addEventListener("click", async () => {
+  if (!campoResultado.value) return;
+
+  try {
+    await navigator.clipboard.writeText(campoResultado.value);
+    status.textContent = "Copiado!";
+  } catch (erro) {
+    campoResultado.select();
+    document.execCommand("copy");
+    status.textContent = "Copiado!";
+  }
+});
+
+gerarLista();
