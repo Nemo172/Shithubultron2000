@@ -1,37 +1,22 @@
 const inputNumero = document.getElementById("numeroInicial");
 const btnGerar = document.getElementById("btnGerar");
 const btnCopiar = document.getElementById("btnCopiar");
+const btnUltimoNumero = document.getElementById("btnUltimoNumero");
 const campoResultado = document.getElementById("resultado");
-
 const status = document.getElementById("status");
 
 function gerarLista() {
   let numeroAtual = Number(inputNumero.value) || 1;
-  const limiteItens = 100;
-  // const limite = 2000;
+  const limiteItens = 30;
   const separador = " ";
-
-  // let totalCaracteres = 0;
   const lista = [];
 
   while (lista.length < limiteItens) {
     numeroAtual++;
-    const textoNumero = String(numeroAtual);
-
-    /*
-    const tamanhoExtra = lista.length > 0 ? separador.length : 0;
-
-    if (totalCaracteres + tamanhoExtra + textoNumero.length > limite) {
-      break;
-    }
-    */
-
-    lista.push(textoNumero);
-    // totalCaracteres += tamanhoExtra + textoNumero.length;
+    lista.push(String(numeroAtual));
   }
 
-  const textoFinal = lista.join(separador);
-  campoResultado.value = textoFinal;
+  campoResultado.value = lista.join(separador);
   status.textContent = "";
 }
 
@@ -48,6 +33,25 @@ btnCopiar.addEventListener("click", async () => {
     document.execCommand("copy");
     status.textContent = "Copiado!";
   }
+});
+
+btnUltimoNumero.addEventListener("click", () => {
+  const texto = campoResultado.value.trim();
+  if (!texto) {
+    status.textContent = "Lista vazia!";
+    return;
+  }
+
+  const partes = texto.split(/\s+/);
+  const ultimo = partes[partes.length - 1];
+  const numero = Number(ultimo);
+
+  if (Number.isNaN(numero)) {
+    status.textContent = "Último item não é um número";
+    return;
+  }
+
+  inputNumero.value = numero;
 });
 
 gerarLista();

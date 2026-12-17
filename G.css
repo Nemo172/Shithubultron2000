@@ -8,7 +8,7 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  min-height: 100vh; 
+  min-height: 100vh;
   padding: 20px;
   margin: 0;
 }
@@ -22,29 +22,34 @@ body {
 
 .b1 {
   cursor: pointer;
+  color: #ff7300;
 }
 
 .bloco01 {
-  width: 220px; 
-  height: auto; 
-  padding: 10px; 
+  width: 220px;
+  height: auto;
+  padding: 10px;
   margin-top: 5px;
   background-color: #141414;
-  color: #ffffff; 
-  border-radius: 6px; 
+  color: #ffffff;
+  border-radius: 6px;
+  border: 2px solid #ff7300;
+}
+
+.bloco1 label {
+  color: #ff7300;
 }
 
 .bloco01 p {
   font-size: 12px;
-  margin: 0 0 8px 0; 
+  margin: 0 0 8px 0;
 }
 
 .bloco01 p:last-child {
-  margin-bottom: 0; 
+  margin-bottom: 0;
 }
 
-.bloco01 a,
-.bloco01 strong {
+.bloco01 strong, a {
   color: #ff7300;
 }
 
@@ -74,11 +79,17 @@ body {
 
 .bloco2 button {
   background-color: #000000;
-  cursor: pointer; 
-  border: 2px solid #ff7300; 
+  cursor: pointer;
+  border: 2px solid #ff7300;
   border-radius: 5px;
   color: #ff7300;
   padding: 8px 14px;
+}
+
+
+.bloco2 button:hover {
+  background-color: #ff7300;
+  color: #000000;
 }
 
 .bloco2 input {
@@ -96,14 +107,22 @@ body {
   border: 2px solid #ff7300;
   border-radius: 5px;
   width: 100%;
-  max-width: 500px; 
+  max-width: 500px;
   padding: 10px;
+}
+
+#status {
+  width: 100%;
+  text-align: center;
+  font-size: 13px;
+  color: #ff7300;
 }
 
 footer {
   margin-top: auto;
   padding-top: 20px;
 }
+
 .bloco4 {
   display: flex;
   flex-direction: row;
@@ -122,7 +141,6 @@ footer {
   margin: 0;
   color: #ff7300;
 }
-
 
 /* Odeio desing
 odeio buchada
